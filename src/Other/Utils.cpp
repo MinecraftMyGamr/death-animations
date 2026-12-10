@@ -233,15 +233,31 @@ std::vector<asp::fs::Path> Utils::getAllFilesFromFolder(const asp::fs::Path& fol
         return files;
     }
 
+    // asp::fs::Path::extension() returns the extension without the dot ("png"),
+    // so normalize the accepted list to "no dot, lowercase" before comparing.
+    auto normalize = [](std::string ext) {
+        if (!ext.empty() && ext.front() == '.')
+            ext.erase(0, 1);
+
+        std::transform(ext.begin(), ext.end(), ext.begin(), [](unsigned char c) { return std::tolower(c); });
+
+        return ext;
+    };
+
+    std::unordered_set<std::string> extensions;
+
+    for (const std::string& ext : validExtensions)
+        extensions.insert(normalize(ext));
+
     for (auto entry : iter.unwrap()) {
         if (!entry.isOk()) {
-            continue;    
+            continue;
         }
 
         auto file = entry.unwrap().path;
-        
+
         if (file.isFile())
-            if (validExtensions.contains(std::string(file.extension().value_or(""))))
+            if (extensions.contains(normalize(std::string(file.extension().value_or("")))))
                 files.push_back(file);
     }
 
