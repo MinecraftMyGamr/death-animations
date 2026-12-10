@@ -80,6 +80,8 @@ $on_mod(Loaded) {
             }
     }
     
+    (void)utils::file::createDirectoryAll(Mod::get()->getSaveDir() / "video-death");
+
     CCSpriteFrameCache* cache = CCSpriteFrameCache::get();
     
     cache->addSpriteFramesWithFile((Mod::get()->getResourcesDir() / "blood-drops.plist").c_str());

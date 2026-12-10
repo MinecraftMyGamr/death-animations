@@ -75,6 +75,7 @@ enum Anim {
     FadeOut = 26,
     MrHippo = 27,
     // Wii = 28
+    VideoDeath = 29,
 };
 
 struct NoobHSV {
@@ -178,7 +179,7 @@ inline const std::unordered_map<int, std::unordered_map<std::string, bool>> spec
     { Anim::FadeOut, { { "desaturate", true }, { "slow-down", true } } },
 };
 
-inline const std::array<DeathAnimation, 26> animations = {{
+inline const std::array<DeathAnimation, 27> animations = {{
     { .id = Anim::None, .thumbnail = "none-thumbnail.png", .name = "None" },
     { .id = Anim::Random, .thumbnail = "random-thumbnail.png", .name = "Random" },
     { .id = Anim::Poof, .thumbnail = "poof-thumbnail.png", .name = "Poof", .duration = 1.2f, .retryLayerDelay = 0.3f, .isNoDeathEffect = true },
@@ -205,7 +206,8 @@ inline const std::array<DeathAnimation, 26> animations = {{
     { .id = Anim::ToBeContinued, .thumbnail = "to-be-continued-thumbnail.png", .name = "To Be Continued", .duration = 5.f, .retryLayerDelay = 4.7f, .isNoDeathEffect = true, .isStopMusic = true },
     { .id = Anim::Jumpscare, .thumbnail = "jumpscare-thumbnail.png", .name = "Jumpscare", .duration = 0.8f, .retryLayerDelay = 0.85f, .isNoDeathSound = true, .isStopMusic = true },
     { .id = Anim::CBFDetected, .thumbnail = "cbf-detected-thumbnail.png", .name = "CBF Detected, Loser!", .duration = 1.f },
-    { .id = Anim::SpeechBubble, .thumbnail = "speech-bubble-thumbnail.png", .name = "Speech Bubble", .duration = 1.f, .retryLayerDelay = 0.4f, .isNoDeathEffect = true, .isDelayNewBest = true }
+    { .id = Anim::SpeechBubble, .thumbnail = "speech-bubble-thumbnail.png", .name = "Speech Bubble", .duration = 1.f, .retryLayerDelay = 0.4f, .isNoDeathEffect = true, .isDelayNewBest = true },
+    { .id = Anim::VideoDeath, .thumbnail = "video-thumbnail.png", .name = "Video", .duration = 1.f, .isNoDeathEffect = true, .isStopMusic = true }
 }};
 
 inline const std::array<AnimationSetting, 8> defaultSettings = {{
@@ -296,6 +298,10 @@ inline const std::unordered_map<int, std::vector<AnimationSetting>> extraSetting
     { Anim::FadeOut, {
         { .id = "slow-down", .name = "Slow Down", .description = "Slow down the game along with the sound.", .type = SettingType::Toggle },
         { .id = "desaturate", .name = "Desaturate", .description = "Slightly desaturate the colors for more immersion.", .type = SettingType::Toggle }
+    } },
+    { Anim::VideoDeath, {
+        { .id = "fill-screen", .name = "Fill Screen", .description = "Make the video fill the screen (may crop it).", .type = SettingType::Toggle },
+        { .id = "", .name = "Video Folder", .description = "Put the numbered PNG frames (24 FPS) and one .mp3/.ogg/.wav file here.", .type = SettingType::Folder, .folder = Mod::get()->getSaveDir() / "video-death" }
     } },
     { Anim::Minecraft, {
         { .id = "no-overlay", .name = "No Overlay", .description = "Disables the \"You Died!\" overlay, leaving only the player animation.", .type = SettingType::Toggle },

@@ -26,6 +26,7 @@
 #include "Animations/Poof.hpp"
 #include "Animations/FadeOut.hpp"
 #include "Animations/MrHippo.hpp"
+#include "Animations/VideoDeath.hpp"
 // #include "Animations/Wii.hpp"
 
 #include <random>
@@ -344,6 +345,7 @@ BaseAnimation* Utils::createAnimation(Anim animation, const AnimationParams& par
     ANIMATION_CHECK(NewBest)
     ANIMATION_CHECK(Blood)
     ANIMATION_CHECK(Poof)
+    ANIMATION_CHECK(VideoDeath)
     ANIMATION_CHECK(FadeOut)
     ANIMATION_CHECK(MrHippo)
     // ANIMATION_CHECK(Wii)
