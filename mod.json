@@ -69,6 +69,10 @@
           "terraria": {
               "path": "resources/fonts/terraria.ttf",
               "size": 80
+          },
+          "merriweather": {
+              "path": "resources/fonts/merriweather.ttf",
+              "size": 80
           }
         }
     }
