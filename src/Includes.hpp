@@ -207,7 +207,7 @@ inline const std::array<DeathAnimation, 27> animations = {{
     { .id = Anim::Jumpscare, .thumbnail = "jumpscare-thumbnail.png", .name = "Jumpscare", .duration = 0.8f, .retryLayerDelay = 0.85f, .isNoDeathSound = true, .isStopMusic = true },
     { .id = Anim::CBFDetected, .thumbnail = "cbf-detected-thumbnail.png", .name = "CBF Detected, Loser!", .duration = 1.f },
     { .id = Anim::SpeechBubble, .thumbnail = "speech-bubble-thumbnail.png", .name = "Speech Bubble", .duration = 1.f, .retryLayerDelay = 0.4f, .isNoDeathEffect = true, .isDelayNewBest = true },
-    { .id = Anim::NeverSeeItComing, .thumbnail = "video-thumbnail.png", .name = "YOU'LL NEVER SEE IT COMING", .duration = 22.98f, .isNoDeathEffect = true, .isStopMusic = true }
+    { .id = Anim::NeverSeeItComing, .thumbnail = "video-thumbnail.png", .name = "YOU'LL NEVER SEE IT COMING", .duration = 22.1f, .isNoDeathEffect = true, .isStopMusic = true }
 }};
 
 inline const std::array<AnimationSetting, 8> defaultSettings = {{
