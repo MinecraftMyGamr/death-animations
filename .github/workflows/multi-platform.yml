@@ -17,7 +17,8 @@ jobs:
           build-type: RelWithDebInfo
 
         - name: macOS
-          os: macos-latest
+          # Intel runner: the arm64 (macos-latest) queue never picked this job up.
+          os: macos-15-intel
 
         - name: iOS
           os: macos-latest
