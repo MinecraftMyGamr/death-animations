@@ -3,7 +3,9 @@
 // "You'll Never See It Coming": a lyric-style text animation built only with labels.
 // Positions and timings were measured from the reference video (1920x1080, 24 FPS),
 // so everything below is written in "video pixels" and converted to screen points.
-// The song is read from <save dir>/video-death (any .mp3/.ogg/.wav).
+// The song ("Last Surprise") is bundled as resources/sounds/last-surprise.mp3.
+// The video used a ~4% sped-up version of it, so the measured timings are stretched
+// by SONG_STRETCH to stay in sync with the original-speed song.
 // When the animation ends, the player respawns.
 class NeverSeeItComing : public BaseAnimation {
 
@@ -12,6 +14,7 @@ private:
     static constexpr float VIDEO_W = 1920.f;
     static constexpr float VIDEO_H = 1080.f;
     static constexpr float MID_Y = 518.f; // vertical center of the mid-screen text, in video px
+    static constexpr float SONG_STRETCH = 1.04f; // original song length / video song length
 
     float m_k = 1.f; // video px -> screen points
     float m_offsetX = 0.f;
@@ -82,7 +85,7 @@ private:
     void update(float dt) override {
         m_elapsed += dt * m_speed;
 
-        float t = m_elapsed;
+        float t = m_elapsed / SONG_STRETCH; // time on the video's timeline
 
         for (CCLabelBMFont* lbl : m_labels)
             lbl->setVisible(false);
@@ -150,7 +153,7 @@ private:
     }
 
     ANIMATION_CTOR_CREATE(NeverSeeItComing) {
-        m_duration = 22.1f;
+        m_duration = 22.1f * SONG_STRETCH;
 
         // The player respawns when the animation ends, so the retry layer never needs to show up.
         m_retryLayerDelay = m_duration + 10.f;
@@ -207,10 +210,7 @@ public:
 
         m_lastSurprise = makeLabel("YOUR LAST SURPRISE", m_textScale * 0.92f, false);
 
-        asp::fs::Path song = Utils::getRandomFile(Mod::get()->getSaveDir() / "video-death", { ".mp3", ".ogg", ".wav" });
-
-        if (!song.empty())
-            Utils::playSoundManual(Anim::NeverSeeItComing, m_speed, 1.f, song);
+        Utils::playSoundManual(Anim::NeverSeeItComing, "last-surprise.mp3", m_speed, 1.f);
 
         update(0.f);
         schedule(schedule_selector(NeverSeeItComing::update));

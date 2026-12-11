@@ -79,8 +79,6 @@ $on_mod(Loaded) {
                 );
             }
     }
-    
-    (void)utils::file::createDirectoryAll(Mod::get()->getSaveDir() / "video-death");
 
     CCSpriteFrameCache* cache = CCSpriteFrameCache::get();
     
